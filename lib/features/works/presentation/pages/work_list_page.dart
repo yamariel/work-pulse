@@ -39,7 +39,7 @@ class WorkListPage extends ConsumerWidget {
               return const Center(child: Text('Aucune vidéo disponible.'));
             }
             return ListView.builder(
-              padding: const EdgeInsets.symmetric(vertical: 8),
+              padding: const EdgeInsets.fromLTRB(0, 8, 0, 112),
               itemCount: workList.length,
               itemBuilder: (context, i) {
                 final work = workList[i];
