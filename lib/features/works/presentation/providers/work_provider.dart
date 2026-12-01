@@ -31,5 +31,14 @@ final getWorkUseCaseProvider = Provider<GetWorksUsecases>(
 // Récupère les offres et expose à l’interface les états chargement, erreur et données.
 final getWorksProvider = FutureProvider<List<WorkEntity>>((ref) {
   final useCase = ref.watch(getWorkUseCaseProvider);
-  return useCase.call();
+  return useCase.call(offset: 0);
+});
+
+// Récupère une page supplémentaire à partir de son décalage dans les résultats.
+final getWorksPageProvider = FutureProvider.family<List<WorkEntity>, int>((
+  ref,
+  offset,
+) {
+  final useCase = ref.watch(getWorkUseCaseProvider);
+  return useCase.call(offset: offset);
 });
