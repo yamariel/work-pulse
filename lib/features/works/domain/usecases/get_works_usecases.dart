@@ -5,7 +5,7 @@ class GetWorksUsecases {
   final WorkRepository repository;
   GetWorksUsecases({required this.repository});
 
-  Future<List<WorkEntity>> call() {
-    return repository.getWorks();
+  Future<List<WorkEntity>> call({required int offset}) {
+    return repository.getWorks(offset: offset);
   }
 }
