@@ -7,8 +7,8 @@ class WorkRepositoryImpl extends WorkRepository {
   WorkRepositoryImpl({required this.remoteDataSource});
 
   @override
-  Future<List<WorkEntity>> getWorks() async {
-    final remoteData = await remoteDataSource.getWorks();
+  Future<List<WorkEntity>> getWorks({required int offset}) async {
+    final remoteData = await remoteDataSource.getWorks(offset: offset);
     return remoteData;
   }
 }
