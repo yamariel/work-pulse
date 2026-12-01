@@ -8,16 +8,15 @@ class WorkRemoteDataSourceImpl implements WorkRemoteDataSource {
   WorkRemoteDataSourceImpl({required this.dio});
 
   @override
-  Future<List<WorkModel>> getWorks() async {
+  Future<List<WorkModel>> getWorks({required int offset}) async {
     final response = await dio.get<List<dynamic>>(
       '/active-jb',
       queryParameters: {
         'time_frame': '7d',
         'description_format': 'text',
         'limit': 10,
-        'offset': 0,
-        'location': 'France',
-        'title': 'Data Engineer',
+        'offset': offset,
+        'title': 'Software Engineer',
         'has_salary': true,
       },
     );
